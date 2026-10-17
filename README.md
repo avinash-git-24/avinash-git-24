@@ -41,14 +41,12 @@
 
 ### 💫 About Me
 
-```yaml
-name: Avinash Kumar
-education: B.Tech Computer Science & Engineering @ Marwadi University
-location: Gujarat, India 🇮🇳
-focus: Full-Stack Architecture, Real-Time Systems & Campus Tech
-currently_building: UniVerse — The Campus Super-App for snacks, peer delivery & resale
-learning: Advanced Next.js Architecture, Cloud Database Scaling & Web Performance
-```
+> - 🎓 **Education:** B.Tech in Computer Science & Engineering at **Marwadi University**
+> - 📍 **Location:** Gujarat, India
+> - 🚀 **Currently Building:** [**UniVerse**](https://universe-brown-seven.vercel.app) - The Campus Super-App for real-time peer delivery & student resale
+> - 🎯 **Core Focus:** Full-Stack Architecture, Real-Time WebSockets & Scalable Cloud APIs
+> - 💻 **Tech Stack:** Next.js 16 (App Router), TypeScript, Supabase (PostgreSQL & Realtime), Tailwind CSS
+> - 💼 **Status:** Open to Full-Stack Opportunities, High-Impact Projects & Open-Source Collaboration
 
 ---
 
