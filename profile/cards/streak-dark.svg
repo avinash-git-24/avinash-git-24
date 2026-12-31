@@ -70,7 +70,7 @@
     <line x1="938" y1="68" x2="938" y2="266" stroke="#2E1A1C" stroke-width="1"/>
     <g class="st-meta">
       <text x="960" y="88" font-size="13.5" class="muted">TOTAL CONTRIBUTIONS</text>
-      <text x="960" y="118" font-size="28" font-weight="700" class="txt">745</text>
+      <text x="960" y="118" font-size="28" font-weight="700" class="txt">746</text>
 
       <text x="960" y="154" font-size="13.5" class="muted">LONGEST STREAK</text>
       <text x="960" y="182" font-size="24" font-weight="700" fill="#FF5A5E">58 days</text>
