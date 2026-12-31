@@ -213,13 +213,13 @@ async function buildPortraitGrid(avatarPath) {
   const w = meta.width || 400;
   const h = meta.height || 400;
 
-  // Tight hair-to-collar crop centered on face
+  // Tight hair-to-chin/collar crop centered on face
   const isTallPortrait = h > w * 1.2;
   const cropSize = isTallPortrait
-    ? Math.round(w * 0.53)
+    ? Math.round(w * 0.45)
     : Math.round(Math.min(w, h) * 0.62);
   const left = isTallPortrait
-    ? Math.max(0, Math.min(w - cropSize, Math.round(w * 0.275)))
+    ? Math.max(0, Math.min(w - cropSize, Math.round(w * 0.305)))
     : Math.max(0, Math.min(w - cropSize, Math.round(w * 0.24)));
   const top = 0;
 
@@ -230,28 +230,64 @@ async function buildPortraitGrid(avatarPath) {
     .raw()
     .toBuffer({ resolveWithObject: true });
 
+  // Identify pure background and remove white-bleed edge halo pixels
+  const isBg = new Uint8Array(1600);
+  for (let i = 0; i < 1600; i += 1) {
+    if (data[i] >= 232) isBg[i] = 1;
+  }
+  const touchesBg = (x, y) => {
+    for (let dy = -1; dy <= 1; dy += 1) {
+      for (let dx = -1; dx <= 1; dx += 1) {
+        if (dx === 0 && dy === 0) continue;
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx < 0 || nx >= 40 || ny < 0 || ny >= 40 || isBg[ny * 40 + nx]) return true;
+      }
+    }
+    return false;
+  };
+  for (let y = 0; y < 40; y += 1) {
+    for (let x = 0; x < 40; x += 1) {
+      const idx = y * 40 + x;
+      if (!isBg[idx] && data[idx] >= 200 && touchesBg(x, y)) {
+        isBg[idx] = 1;
+      }
+    }
+  }
+
+  // Compute contrast range from interior foreground pixels only
   const fgVals = [];
-  for (let i = 0; i < data.length; i += 1) {
-    if (data[i] < 242) fgVals.push(data[i]);
+  for (let y = 0; y < 40; y += 1) {
+    for (let x = 0; x < 40; x += 1) {
+      const idx = y * 40 + x;
+      if (!isBg[idx] && !touchesBg(x, y)) fgVals.push(data[idx]);
+    }
   }
   fgVals.sort((a, b) => a - b);
-  const p05 = fgVals[Math.floor(fgVals.length * 0.04)] ?? 20;
-  const p95 = fgVals[Math.floor(fgVals.length * 0.96)] ?? 225;
+  const p05 = fgVals[Math.floor(fgVals.length * 0.08)] ?? 25;
+  const p95 = fgVals[Math.floor(fgVals.length * 0.94)] ?? 215;
   const span = Math.max(20, p95 - p05);
 
   const grid = [];
   for (let y = 0; y < 40; y += 1) {
     const row = [];
     for (let x = 0; x < 40; x += 1) {
-      const lum = data[y * 40 + x];
-      if (lum >= 242) {
+      const idx = y * 40 + x;
+      const lum = data[idx];
+      if (isBg[idx]) {
         row.push(0); // empty background
       } else {
+        const edge = touchesBg(x, y);
         const norm = Math.max(0, Math.min(1, (lum - p05) / span));
         // Dark mode: brighter skin -> brighter red/orange (level 6), dark hair -> level 1-2
-        // Light mode: dark hair -> deepest crimson (level 6), bright skin -> level 1-2
-        const lightLevel = 6 - Math.round(norm * 5);
-        const darkLevel = 1 + Math.round(norm * 5);
+        // Light mode: bias gamma slightly darker so eyes, nose, and jaw read clearly on cream card
+        let lightLevel = Math.max(2, Math.min(6, 6 - Math.round(Math.pow(norm, 1.35) * 4.2)));
+        let darkLevel = 1 + Math.round(norm * 5);
+        if (edge && lum > 110) {
+          // Keep anti-aliased edge squares subtle instead of bright pink halo
+          darkLevel = Math.min(darkLevel, 2);
+          lightLevel = Math.min(lightLevel, 3);
+        }
         row.push({ lightLevel, darkLevel });
       }
     }
@@ -414,7 +450,7 @@ async function renderHeaderCard(config, palette, mode, portraitGrid, font400, fo
       if (isLetter) {
         const delay = ((c / totalCols) * 1.1).toFixed(3);
         const sweepDelay = (1.5 + (c / totalCols) * 0.9).toFixed(3);
-        nameRects += `<rect x="${rx}" y="${ry}" width="${nSquare}" height="${nSquare}" rx="3" fill="${palette.squares[0]}" class="n-base" style="--c-rand:${randShade};--c-final:${palette.squares[3]};animation-delay:${delay}s"/>`;
+        nameRects += `<rect x="${rx}" y="${ry}" width="${nSquare}" height="${nSquare}" rx="3" fill="${palette.squares[3]}" class="n-base" style="--c-rand:${randShade};--c-final:${palette.squares[3]};animation-delay:${delay}s"/>`;
         nameRects += `<rect x="${rx}" y="${ry}" width="${nSquare}" height="${nSquare}" rx="3" fill="${palette.squares[4]}" class="n-sweep" style="animation-delay:${sweepDelay}s"/>`;
       } else {
         const bgShade = mode === 'dark' ? palette.squares[0] : palette.squares[0];
