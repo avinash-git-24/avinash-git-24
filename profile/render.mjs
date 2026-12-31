@@ -213,13 +213,13 @@ async function buildPortraitGrid(avatarPath) {
   const w = meta.width || 400;
   const h = meta.height || 400;
 
-  // Tight hair-to-chin/collar crop centered on face
+  // Match GitHub circular DP framing (hair to upper chest/shoulders)
   const isTallPortrait = h > w * 1.2;
   const cropSize = isTallPortrait
-    ? Math.round(w * 0.45)
+    ? Math.round(w * 0.73)
     : Math.round(Math.min(w, h) * 0.62);
   const left = isTallPortrait
-    ? Math.max(0, Math.min(w - cropSize, Math.round(w * 0.305)))
+    ? Math.max(0, Math.min(w - cropSize, Math.round(w * 0.135)))
     : Math.max(0, Math.min(w - cropSize, Math.round(w * 0.24)));
   const top = 0;
 
