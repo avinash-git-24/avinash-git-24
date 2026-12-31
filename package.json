@@ -1,0 +1,17 @@
+{
+  "name": "avinash-git-24-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "6.0.2",
+    "sharp": "0.35.6",
+    "simple-icons": "16.42.0",
+    "subset-font": "2.10.0"
+  }
+}

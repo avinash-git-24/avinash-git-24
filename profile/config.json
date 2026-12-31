@@ -1,0 +1,123 @@
+{
+  "username": "avinash-git-24",
+  "headerName": "AVINASH",
+  "role": "Full-stack developer building real-time apps & open source",
+  "location": "Gujarat, India",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "building UniVerse, a campus delivery & escrow resale app",
+      "date": "today"
+    },
+    {
+      "message": "contributing TypeScript & Python fixes to open source",
+      "date": "this week"
+    },
+    {
+      "message": "merged timezone search into Cal.com Companion mobile",
+      "date": "Nov 2026"
+    },
+    {
+      "message": "redesigned Jupiter Next for Superteam Solana bounty",
+      "date": "Oct 2026"
+    },
+    {
+      "message": "shipped Kestra & .NET backend APIs at Marwadi Univ",
+      "date": "2025"
+    },
+    {
+      "message": "init: CS undergrad & full-stack developer, Gujarat",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "React", "slug": "react" },
+    { "name": "Next.js", "slug": "nextdotjs" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "Python", "slug": "python" },
+    { "name": "Tailwind", "slug": "tailwindcss" },
+    { "name": "Three.js", "slug": "threedotjs" },
+    { "name": "Supabase", "slug": "supabase" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "MongoDB", "slug": "mongodb" },
+    { "name": "Express", "slug": "express" },
+    { "name": "Vite", "slug": "vite" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "Git", "slug": "git" },
+    { "name": "Vercel", "slug": "vercel" }
+  ],
+  "projects": [
+    {
+      "name": "universe",
+      "url": "https://github.com/avinash-git-24/universe",
+      "description": "Student-to-student campus delivery & escrow resale platform.",
+      "language": "TypeScript",
+      "tags": ["Next.js 16", "Supabase", "Realtime"]
+    },
+    {
+      "name": "jupiter-next",
+      "url": "https://github.com/avinash-git-24/jupiter-next",
+      "description": "Jupiter 3.0 Fluid DeFi redesign for Superteam Solana bounty.",
+      "language": "TypeScript",
+      "tags": ["React", "Solana", "DeFi"]
+    },
+    {
+      "name": "SmartCampusPortal",
+      "url": "https://github.com/avinash-git-24/SmartCampusPortal",
+      "description": "Unified web portal for student workflows and campus operations.",
+      "language": "HTML",
+      "tags": ["Web", "Frontend", "Portal"]
+    },
+    {
+      "name": "StudentManagementAPI",
+      "url": "https://github.com/avinash-git-24/StudentManagementAPI",
+      "description": "RESTful backend API for student records and data workflows.",
+      "language": "C#",
+      "tags": ["ASP.NET", "REST API", "C#"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@avinash_kumar_abhi__",
+      "url": "https://instagram.com/avinash_kumar_abhi__",
+      "slug": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@avinash-git-24",
+      "url": "https://github.com/avinash-git-24",
+      "slug": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "in/avinash-kumar",
+      "url": "https://www.linkedin.com/in/avinash-kumar-86710b33a",
+      "slug": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "abhiavi619@gmail.com",
+      "url": "mailto:abhiavi619@gmail.com",
+      "slug": "gmail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondaryText": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondaryText": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
