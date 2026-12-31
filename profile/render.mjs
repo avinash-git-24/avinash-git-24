@@ -216,24 +216,27 @@ async function buildPortraitGrid(avatarPath) {
   // Match GitHub circular DP framing (hair to upper chest/shoulders)
   const isTallPortrait = h > w * 1.2;
   const cropSize = isTallPortrait
-    ? Math.round(w * 0.73)
+    ? Math.round(w * 0.70)
     : Math.round(Math.min(w, h) * 0.62);
   const left = isTallPortrait
-    ? Math.max(0, Math.min(w - cropSize, Math.round(w * 0.135)))
+    ? Math.max(0, Math.min(w - cropSize, Math.round(w * 0.15)))
     : Math.max(0, Math.min(w - cropSize, Math.round(w * 0.24)));
   const top = 0;
 
-  const { data } = await sharp(avatarPath)
+  const cropPipe = sharp(avatarPath)
     .extract({ left, top, width: cropSize, height: cropSize })
-    .resize(40, 40, { fit: 'cover', kernel: 'lanczos3' })
-    .grayscale()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+    .grayscale();
+
+  const [{ data: raw40 }, { data }, { data: hiRes }] = await Promise.all([
+    cropPipe.clone().resize(40, 40, { fit: 'cover', kernel: 'lanczos3' }).raw().toBuffer({ resolveWithObject: true }),
+    cropPipe.clone().sharpen({ sigma: 1.8, m1: 1.0, m2: 3.2 }).resize(40, 40, { fit: 'cover', kernel: 'lanczos3' }).raw().toBuffer({ resolveWithObject: true }),
+    cropPipe.clone().resize(160, 160, { fit: 'cover' }).raw().toBuffer({ resolveWithObject: true })
+  ]);
 
   // Identify pure background and remove white-bleed edge halo pixels
   const isBg = new Uint8Array(1600);
   for (let i = 0; i < 1600; i += 1) {
-    if (data[i] >= 232) isBg[i] = 1;
+    if (raw40[i] >= 232) isBg[i] = 1;
   }
   const touchesBg = (x, y) => {
     for (let dy = -1; dy <= 1; dy += 1) {
@@ -249,9 +252,37 @@ async function buildPortraitGrid(avatarPath) {
   for (let y = 0; y < 40; y += 1) {
     for (let x = 0; x < 40; x += 1) {
       const idx = y * 40 + x;
-      if (!isBg[idx] && data[idx] >= 200 && touchesBg(x, y)) {
+      if (!isBg[idx] && raw40[idx] >= 200 && touchesBg(x, y)) {
         isBg[idx] = 1;
       }
+    }
+  }
+
+  // Emphasize sub-pixel facial features (eyes, eyebrows, mustache) and soften bright chest glow
+  const adjusted = new Float32Array(1600);
+  for (let y = 0; y < 40; y += 1) {
+    for (let x = 0; x < 40; x += 1) {
+      const idx = y * 40 + x;
+      let val = data[idx];
+      if (!isBg[idx] && !touchesBg(x, y) && y >= 7 && y <= 24 && x >= 11 && x <= 29) {
+        let minSub = 255;
+        let sumSub = 0;
+        for (let sy = 0; sy < 4; sy += 1) {
+          for (let sx = 0; sx < 4; sx += 1) {
+            const p = hiRes[(y * 4 + sy) * 160 + (x * 4 + sx)];
+            if (p < minSub) minSub = p;
+            sumSub += p;
+          }
+        }
+        const darkDip = sumSub / 16 - minSub;
+        if (darkDip > 20 && raw40[idx] > 80) {
+          val = Math.max(25, val - darkDip * 1.25);
+        }
+      }
+      if (y >= 24 && !isBg[idx] && raw40[idx] > 110) {
+        val = val * 0.76 + 70 * 0.24;
+      }
+      adjusted[idx] = val;
     }
   }
 
@@ -260,7 +291,7 @@ async function buildPortraitGrid(avatarPath) {
   for (let y = 0; y < 40; y += 1) {
     for (let x = 0; x < 40; x += 1) {
       const idx = y * 40 + x;
-      if (!isBg[idx] && !touchesBg(x, y)) fgVals.push(data[idx]);
+      if (!isBg[idx] && !touchesBg(x, y)) fgVals.push(adjusted[idx]);
     }
   }
   fgVals.sort((a, b) => a - b);
@@ -273,7 +304,7 @@ async function buildPortraitGrid(avatarPath) {
     const row = [];
     for (let x = 0; x < 40; x += 1) {
       const idx = y * 40 + x;
-      const lum = data[idx];
+      const lum = adjusted[idx];
       if (isBg[idx]) {
         row.push(0); // empty background
       } else {
@@ -283,7 +314,7 @@ async function buildPortraitGrid(avatarPath) {
         // Light mode: bias gamma slightly darker so eyes, nose, and jaw read clearly on cream card
         let lightLevel = Math.max(2, Math.min(6, 6 - Math.round(Math.pow(norm, 1.35) * 4.2)));
         let darkLevel = 1 + Math.round(norm * 5);
-        if (edge && lum > 110) {
+        if (edge && raw40[idx] > 110) {
           // Keep anti-aliased edge squares subtle instead of bright pink halo
           darkLevel = Math.min(darkLevel, 2);
           lightLevel = Math.min(lightLevel, 3);
