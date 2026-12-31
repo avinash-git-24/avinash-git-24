@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="324" viewBox="0 0 1280 324" fill="none" role="img" aria-label="About git log">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="388" viewBox="0 0 1280 388" fill="none" role="img" aria-label="About git log">
   <style>
     
     @font-face {
@@ -22,7 +22,7 @@
     .accent { fill: #E1141A; }
     
     .branch-line {
-      stroke-dasharray: 190;
+      stroke-dasharray: 230;
       stroke-dashoffset: 0;
       animation: drawLine 14s ease-in-out infinite;
     }
@@ -30,9 +30,9 @@
       animation: rowReveal 14s ease-in-out infinite;
     }
     @keyframes drawLine {
-      0%, 1% { stroke-dashoffset: 190; }
+      0%, 1% { stroke-dashoffset: 230; }
       12%, 93% { stroke-dashoffset: 0; }
-      97%, 100% { stroke-dashoffset: 190; }
+      97%, 100% { stroke-dashoffset: 230; }
     }
     @keyframes rowReveal {
       0%, 1% { opacity: 0.15; transform: translateX(-6px); }
@@ -49,57 +49,57 @@
       }
     }
   </style>
-  <rect x="0.75" y="0.75" width="1278.5" height="322.5" rx="12" class="card-bg"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="386.5" rx="12" class="card-bg"/>
   
     
-    <rect x="24" y="21" width="10" height="10" rx="2" fill="#E1141A"/>
-    <text x="42" y="30" font-size="13.5" font-weight="700" class="txt">about</text>
-    <text x="90.5" y="30" font-size="12" class="muted">git log --graph</text>
+    <rect x="24" y="21" width="12" height="12" rx="2.5" fill="#E1141A"/>
+    <text x="44" y="33" font-size="18" font-weight="700" class="txt">about</text>
+    <text x="115" y="33" font-size="15" class="muted">git log --graph</text>
     
-    <line x1="24" y1="44" x2="1256" y2="44" stroke="#EAD3CC" stroke-width="1"/>
+    <line x1="24" y1="52" x2="1256" y2="52" stroke="#EAD3CC" stroke-width="1"/>
   
-    <line x1="48" y1="70" x2="48" y2="260" stroke="#E1141A" stroke-width="2.5" class="branch-line"/>
+    <line x1="48" y1="85" x2="48" y2="315" stroke="#E1141A" stroke-width="2.5" class="branch-line"/>
     
       <g class="commit-row" style="animation-delay:0.18s">
-        <circle cx="48" cy="70" r="5.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
-        <text x="72" y="74" font-size="13.5" fill="#9A0B10">ad1c630</text>
-        <text x="156" y="74" font-size="14" class="txt"><tspan fill="#E1141A" font-weight="700">(HEAD -&gt; main) </tspan>building UniVerse, a campus delivery &amp; escrow resale app</text>
-        <text x="1252" y="74" text-anchor="end" font-size="12.5" class="muted">today</text>
+        <circle cx="48" cy="85" r="6.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
+        <text x="72" y="90" font-size="16.5" fill="#9A0B10">ad1c630</text>
+        <text x="166" y="90" font-size="17" class="txt"><tspan fill="#E1141A" font-weight="700">(HEAD -&gt; main) </tspan>building UniVerse, a campus delivery &amp; escrow resale app</text>
+        <text x="1252" y="90" text-anchor="end" font-size="15.5" class="muted">today</text>
       </g>
     
       <g class="commit-row" style="animation-delay:0.32s">
-        <circle cx="48" cy="108" r="5.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
-        <text x="72" y="112" font-size="13.5" fill="#9A0B10">23bdd50</text>
-        <text x="156" y="112" font-size="14" class="txt">contributing TypeScript &amp; Python fixes to open source</text>
-        <text x="1252" y="112" text-anchor="end" font-size="12.5" class="muted">this week</text>
+        <circle cx="48" cy="131" r="6.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
+        <text x="72" y="136" font-size="16.5" fill="#9A0B10">23bdd50</text>
+        <text x="166" y="136" font-size="17" class="txt">contributing TypeScript &amp; Python fixes to open source</text>
+        <text x="1252" y="136" text-anchor="end" font-size="15.5" class="muted">this week</text>
       </g>
     
       <g class="commit-row" style="animation-delay:0.46s">
-        <circle cx="48" cy="146" r="5.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
-        <text x="72" y="150" font-size="13.5" fill="#9A0B10">528a425</text>
-        <text x="156" y="150" font-size="14" class="txt">merged timezone search into Cal.com Companion mobile</text>
-        <text x="1252" y="150" text-anchor="end" font-size="12.5" class="muted">Nov 2026</text>
+        <circle cx="48" cy="177" r="6.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
+        <text x="72" y="182" font-size="16.5" fill="#9A0B10">528a425</text>
+        <text x="166" y="182" font-size="17" class="txt">merged timezone search into Cal.com Companion mobile</text>
+        <text x="1252" y="182" text-anchor="end" font-size="15.5" class="muted">Nov 2026</text>
       </g>
     
       <g class="commit-row" style="animation-delay:0.60s">
-        <circle cx="48" cy="184" r="5.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
-        <text x="72" y="188" font-size="13.5" fill="#9A0B10">96a7db1</text>
-        <text x="156" y="188" font-size="14" class="txt">redesigned Jupiter Next for Superteam Solana bounty</text>
-        <text x="1252" y="188" text-anchor="end" font-size="12.5" class="muted">Oct 2026</text>
+        <circle cx="48" cy="223" r="6.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
+        <text x="72" y="228" font-size="16.5" fill="#9A0B10">96a7db1</text>
+        <text x="166" y="228" font-size="17" class="txt">redesigned Jupiter Next for Superteam Solana bounty</text>
+        <text x="1252" y="228" text-anchor="end" font-size="15.5" class="muted">Oct 2026</text>
       </g>
     
       <g class="commit-row" style="animation-delay:0.74s">
-        <circle cx="48" cy="222" r="5.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
-        <text x="72" y="226" font-size="13.5" fill="#9A0B10">1ac3d4f</text>
-        <text x="156" y="226" font-size="14" class="txt">shipped Kestra &amp; .NET backend APIs at Marwadi Univ</text>
-        <text x="1252" y="226" text-anchor="end" font-size="12.5" class="muted">2025</text>
+        <circle cx="48" cy="269" r="6.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
+        <text x="72" y="274" font-size="16.5" fill="#9A0B10">1ac3d4f</text>
+        <text x="166" y="274" font-size="17" class="txt">shipped Kestra &amp; .NET backend APIs at Marwadi Univ</text>
+        <text x="1252" y="274" text-anchor="end" font-size="15.5" class="muted">2025</text>
       </g>
     
       <g class="commit-row" style="animation-delay:0.88s">
-        <circle cx="48" cy="260" r="5.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
-        <text x="72" y="264" font-size="13.5" fill="#9A0B10">ab12446</text>
-        <text x="156" y="264" font-size="14" class="txt">init: CS undergrad &amp; full-stack developer, Gujarat</text>
-        <text x="1252" y="264" text-anchor="end" font-size="12.5" class="muted">2024</text>
+        <circle cx="48" cy="315" r="6.5" fill="#FBF3EC" stroke="#E1141A" stroke-width="2.5"/>
+        <text x="72" y="320" font-size="16.5" fill="#9A0B10">ab12446</text>
+        <text x="166" y="320" font-size="17" class="txt">init: CS undergrad &amp; full-stack developer, Gujarat</text>
+        <text x="1252" y="320" text-anchor="end" font-size="15.5" class="muted">2024</text>
       </g>
     
   

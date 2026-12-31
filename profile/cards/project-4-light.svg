@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="175" viewBox="0 0 630 175" fill="none" role="img" aria-label="StudentManagementAPI">
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="210" viewBox="0 0 630 210" fill="none" role="img" aria-label="StudentManagementAPI">
   <style>
     
     @font-face {
@@ -49,23 +49,23 @@
       }
     }
   </style>
-  <rect x="0.75" y="0.75" width="628.5" height="173.5" rx="12" class="card-bg"/>
+  <rect x="0.75" y="0.75" width="628.5" height="208.5" rx="12" class="card-bg"/>
   
     <g class="p-body" style="animation-delay:0.24s">
-      <rect x="548" y="24" width="10" height="10" rx="2" fill="#F7C6BF" class="p-mini" style="animation-delay:0.30s"/><rect x="562" y="24" width="10" height="10" rx="2" fill="#F08A80" class="p-mini" style="animation-delay:0.45s"/><rect x="576" y="24" width="10" height="10" rx="2" fill="#E1141A" class="p-mini" style="animation-delay:0.60s"/><rect x="590" y="24" width="10" height="10" rx="2" fill="#9A0B10" class="p-mini" style="animation-delay:0.75s"/>
-      <text x="26" y="34" font-size="17" font-weight="700" class="txt">StudentManagementAPI</text>
-      <text x="26" y="68" font-size="13" class="muted">RESTful backend API for student records and data workflows.</text>
-      <circle cx="32" cy="100" r="5" fill="#9A0B10"/>
-      <text x="44" y="104" font-size="12.5" font-weight="700" class="txt">C#</text>
+      <rect x="542" y="27" width="11" height="11" rx="2.5" fill="#F7C6BF" class="p-mini" style="animation-delay:0.30s"/><rect x="557" y="27" width="11" height="11" rx="2.5" fill="#F08A80" class="p-mini" style="animation-delay:0.45s"/><rect x="572" y="27" width="11" height="11" rx="2.5" fill="#E1141A" class="p-mini" style="animation-delay:0.60s"/><rect x="587" y="27" width="11" height="11" rx="2.5" fill="#9A0B10" class="p-mini" style="animation-delay:0.75s"/>
+      <text x="26" y="40" font-size="22" font-weight="700" class="txt">StudentManagementAPI</text>
+      <text x="26" y="78" font-size="15.5" class="muted">RESTful backend API for student records and data workflows.</text>
+      <circle cx="33" cy="116" r="6" fill="#9A0B10"/>
+      <text x="47" y="121" font-size="15.5" font-weight="700" class="txt">C#</text>
       
-      <rect x="26" y="128" width="73" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-      <text x="62.3" y="144" text-anchor="middle" font-size="11" class="muted">ASP.NET</text>
+      <rect x="26" y="152" width="89" height="30" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+      <text x="70.3" y="172" text-anchor="middle" font-size="13.5" class="muted">ASP.NET</text>
     
-      <rect x="106.6" y="128" width="80" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-      <text x="146.8" y="144" text-anchor="middle" font-size="11" class="muted">REST API</text>
+      <rect x="124.5" y="152" width="98" height="30" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+      <text x="173.5" y="172" text-anchor="middle" font-size="13.5" class="muted">REST API</text>
     
-      <rect x="195" y="128" width="58" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-      <text x="224.0" y="144" text-anchor="middle" font-size="11" class="muted">C#</text>
+      <rect x="232.5" y="152" width="70" height="30" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+      <text x="267.5" y="172" text-anchor="middle" font-size="13.5" class="muted">C#</text>
     
     </g>
   
