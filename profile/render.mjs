@@ -219,7 +219,7 @@ async function buildPortraitGrid(avatarPath) {
     ? Math.round(w * 0.70)
     : Math.round(Math.min(w, h) * 0.62);
   const left = isTallPortrait
-    ? Math.max(0, Math.min(w - cropSize, Math.round(w * 0.165)))
+    ? Math.max(0, Math.min(w - cropSize, Math.round(w * 0.15)))
     : Math.max(0, Math.min(w - cropSize, Math.round(w * 0.24)));
   const top = 0;
 
